@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caldo Express Caixa</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ff6600,#ff2200);
+  min-height:100vh;
+  padding:15px;
+}
+
+.app{
+  max-width:550px;
+  margin:auto;
+}
+
+.topo{
+  background:#fff;
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  margin-bottom:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.topo h1{
+  color:#ff3300;
+  font-size:32px;
+}
+
+.topo p{
+  color:#666;
+  margin-top:8px;
+}
+
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.produto{
+  background:#fff5f0;
+  border:2px solid #ffd0c0;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:15px;
+}
+
+.produto h2{
+  color:#ff3300;
+  margin-bottom:10px;
+}
+
+.preco{
+  font-size:28px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.btn{
+  width:100%;
+  border:none;
+  padding:14px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ff6600,#ff2200);
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn:hover{
+  opacity:0.9;
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  background:#f5f5f5;
+  padding:10px;
+  border-radius:10px;
+}
+
+.item-info{
+  display:flex;
+  flex-direction:column;
+}
+
+.remover{
+  background:#ff0000;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.remover:hover{
+  background:#cc0000;
+}
+
+.total{
+  margin-top:15px;
+  text-align:right;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.finalizar{
+  margin-top:15px;
+  background:#00b33c;
+}
+
+.fechar{
+  margin-top:15px;
+  background:#222;
+}
+
+.relatorio{
+  background:#f5f5f5;
+  border-radius:15px;
+  padding:15px;
+  margin-top:12px;
+}
+
+.relatorio h3{
+  color:#ff3300;
+  margin-bottom:10px;
+}
+
+.info{
+  margin-bottom:8px;
+  font-size:17px;
+}
+
+.venda{
+  background:#fff;
+  padding:12px;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+@media(max-width:500px){
+
+  .topo h1{
+    font-size:26px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="topo">
+    <h1>🍲 Caldo Express</h1>
+    <p>Controle completo de vendas e caixa</p>
+  </div>
+
+  <div class="card">
+
+    <div class="produto">
+
+      <h2>Caldo 250ml</h2>
+
+      <div class="preco">
+        R$ 4,00
+      </div>
+
+      <button class="btn" onclick="adicionar('250ml',4)">
+        Adicionar
+      </button>
+
+    </div>
+
+    <div class="produto">
+
+      <h2>Caldo 300ml</h2>
+
+      <div class="preco">
+        R$ 5,00
+      </div>
+
+      <button class="btn" onclick="adicionar('300ml',5)">
+        Adicionar
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2 style="color:#ff3300;margin-bottom:15px;">
+      🧾 Pedido Atual
+    </h2>
+
+    <div id="pedido"></div>
+
+    <div class="total">
+      Total: R$ <span id="totalPedido">0.00</span>
+    </div>
+
+    <button class="btn finalizar" onclick="finalizarVenda()">
+      Finalizar Venda
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2 style="color:#ff3300;margin-bottom:15px;">
+      📅 Relatório do Dia
+    </h2>
+
+    <div class="relatorio">
+
+      <div class="info">
+        💰 Total Vendido Hoje:
+        <strong>
+          R$ <span id="totalDia">0.00</span>
+        </strong>
+      </div>
+
+      <div class="info">
+        🥤 Copos 250ml:
+        <strong id="copos250">0</strong>
+      </div>
+
+      <div class="info">
+        🥤 Copos 300ml:
+        <strong id="copos300">0</strong>
+      </div>
+
+      <div class="info">
+        🛒 Quantidade de Vendas:
+        <strong id="quantidadeDia">0</strong>
+      </div>
+
+    </div>
+
+    <button class="btn fechar" onclick="fecharCaixa()">
+      Fechar Caixa do Dia
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2 style="color:#ff3300;margin-bottom:15px;">
+      📊 Relatório do Mês
+    </h2>
+
+    <div id="relatorioMes"></div>
+
+  </div>
+
+</div>
+
+<script>
+
+let pedidoAtual = [];
+let totalPedido = 0;
+
+function hoje(){
+
+  return new Date().toLocaleDateString('pt-BR');
+
+}
+
+function adicionar(tipo,preco){
+
+  pedidoAtual.push({
+    tipo:tipo,
+    preco:preco
+  });
+
+  totalPedido += preco;
+
+  atualizarPedido();
+
+}
+
+function removerItem(index){
+
+  totalPedido -= pedidoAtual[index].preco;
+
+  pedidoAtual.splice(index,1);
+
+  atualizarPedido();
+
+}
+
+function atualizarPedido(){
+
+  const pedido =
+  document.getElementById("pedido");
+
+  pedido.innerHTML = "";
+
+  pedidoAtual.forEach((item,index)=>{
+
+    pedido.innerHTML += `
+
+      <div class="item">
+
+        <div class="item-info">
+
+          <strong>
+            Caldo ${item.tipo}
+          </strong>
+
+          <span>
+            R$ ${item.preco.toFixed(2)}
+          </span>
+
+        </div>
+
+        <button
+          class="remover"
+          onclick="removerItem(${index})"
+        >
+          X
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById("totalPedido").innerText =
+  totalPedido.toFixed(2);
+
+}
+
+function finalizarVenda(){
+
+  if(totalPedido <= 0){
+
+    alert("Adicione itens!");
+    return;
+
+  }
+
+  let vendas =
+  JSON.parse(localStorage.getItem("vendas")) || [];
+
+  vendas.push({
+
+    data:hoje(),
+    hora:new Date().toLocaleTimeString('pt-BR'),
+    itens:pedidoAtual,
+    total:totalPedido
+
+  });
+
+  localStorage.setItem(
+    "vendas",
+    JSON.stringify(vendas)
+  );
+
+  alert("Venda salva!");
+
+  pedidoAtual = [];
+  totalPedido = 0;
+
+  atualizarPedido();
+
+  carregarRelatorioDia();
+
+}
+
+function carregarRelatorioDia(){
+
+  let vendas =
+  JSON.parse(localStorage.getItem("vendas")) || [];
+
+  let totalDia = 0;
+  let copos250 = 0;
+  let copos300 = 0;
+  let quantidade = 0;
+
+  vendas.forEach(venda=>{
+
+    if(venda.data === hoje()){
+
+      totalDia += venda.total;
+
+      quantidade++;
+
+      venda.itens.forEach(item=>{
+
+        if(item.tipo === "250ml"){
+
+          copos250++;
+
+        }
+
+        if(item.tipo === "300ml"){
+
+          copos300++;
+
+        }
+
+      });
+
+    }
+
+  });
+
+  document.getElementById("totalDia").innerText =
+  totalDia.toFixed(2);
+
+  document.getElementById("copos250").innerText =
+  copos250;
+
+  document.getElementById("copos300").innerText =
+  copos300;
+
+  document.getElementById("quantidadeDia").innerText =
+  quantidade;
+
+}
+
+function fecharCaixa(){
+
+  let vendas =
+  JSON.parse(localStorage.getItem("vendas")) || [];
+
+  let fechamentos =
+  JSON.parse(localStorage.getItem("fechamentos")) || [];
+
+  let totalDia = 0;
+  let copos250 = 0;
+  let copos300 = 0;
+  let quantidade = 0;
+
+  vendas.forEach(venda=>{
+
+    if(venda.data === hoje()){
+
+      totalDia += venda.total;
+
+      quantidade++;
+
+      venda.itens.forEach(item=>{
+
+        if(item.tipo === "250ml"){
+
+          copos250++;
+
+        }
+
+        if(item.tipo === "300ml"){
+
+          copos300++;
+
+        }
+
+      });
+
+    }
+
+  });
+
+  fechamentos.push({
+
+    data:hoje(),
+    total:totalDia,
+    copos250:copos250,
+    copos300:copos300,
+    vendas:quantidade
+
+  });
+
+  localStorage.setItem(
+    "fechamentos",
+    JSON.stringify(fechamentos)
+  );
+
+  carregarRelatorioMes();
+
+  alert("Caixa fechado com sucesso!");
+
+}
+
+function carregarRelatorioMes(){
+
+  let fechamentos =
+  JSON.parse(localStorage.getItem("fechamentos")) || [];
+
+  const relatorio =
+  document.getElementById("relatorioMes");
+
+  relatorio.innerHTML = "";
+
+  let totalMes = 0;
+
+  fechamentos.forEach(item=>{
+
+    totalMes += item.total;
+
+    relatorio.innerHTML += `
+
+      <div class="venda">
+
+        <strong>
+          📅 ${item.data}
+        </strong><br><br>
+
+        💰 Total:
+        R$ ${item.total.toFixed(2)}<br>
+
+        🥤 250ml:
+        ${item.copos250}<br>
+
+        🥤 300ml:
+        ${item.copos300}<br>
+
+        🛒 Vendas:
+        ${item.vendas}
+
+      </div>
+
+    `;
+
+  });
+
+  relatorio.innerHTML += `
+
+    <div class="venda"
+    style="margin-top:15px;background:#fff0ea;">
+
+      <strong>
+        💵 TOTAL DO MÊS:
+        R$ ${totalMes.toFixed(2)}
+      </strong>
+
+    </div>
+
+  `;
+
+}
+
+carregarRelatorioDia();
+carregarRelatorioMes();
+
+</script>
+
+</body>
+</html>
